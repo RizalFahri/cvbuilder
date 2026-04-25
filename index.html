@@ -24,21 +24,21 @@
                 <span class="logo-text">Pro<span>CV</span></span>
             </div>
             <nav class="top-nav">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="id">ID</button>
+                </div>
                 <button id="toggleDarkMode" class="dark-mode-toggle" title="Toggle Dark Mode">
                     <i data-lucide="moon"></i>
                 </button>
                 <div class="save-status" id="saveStatus">
                     <i data-lucide="cloud-check"></i>
-                    <span>Autosaved</span>
+                    <span data-i18n="autosaved">Autosaved</span>
                 </div>
                 <div class="actions">
                     <button id="btnExport" class="btn btn-primary">
                         <i data-lucide="download"></i>
-                        <span>Export PDF</span>
-                    </button>
-                    <button id="btnShare" class="btn btn-secondary">
-                        <i data-lucide="share-2"></i>
-                        <span>Share Link</span>
+                        <span data-i18n="export">Export PDF</span>
                     </button>
                 </div>
             </nav>
@@ -52,29 +52,29 @@
                         <div class="progress-bar" id="progressBar" style="width: 16.66%;"></div>
                     </div>
                     <ul class="wizard-steps">
-                        <li class="step active" data-step="1" title="Personal Info"><i data-lucide="user"></i></li>
-                        <li class="step" data-step="2" title="Summary"><i data-lucide="align-left"></i></li>
-                        <li class="step" data-step="3" title="Experience"><i data-lucide="briefcase"></i></li>
-                        <li class="step" data-step="4" title="Education"><i data-lucide="graduation-cap"></i></li>
-                        <li class="step" data-step="5" title="Skills"><i data-lucide="code"></i></li>
-                        <li class="step" data-step="6" title="Projects"><i data-lucide="layout"></i></li>
+                        <li class="step active" data-step="1" title="Personal Info" data-i18n-title="st_personal"><i data-lucide="user"></i></li>
+                        <li class="step" data-step="2" title="Summary" data-i18n-title="st_summary"><i data-lucide="align-left"></i></li>
+                        <li class="step" data-step="3" title="Experience" data-i18n-title="st_experience"><i data-lucide="briefcase"></i></li>
+                        <li class="step" data-step="4" title="Education" data-i18n-title="st_education"><i data-lucide="graduation-cap"></i></li>
+                        <li class="step" data-step="5" title="Skills" data-i18n-title="st_skills"><i data-lucide="code"></i></li>
+                        <li class="step" data-step="6" title="Projects" data-i18n-title="st_projects"><i data-lucide="layout"></i></li>
                     </ul>
                 </div>
 
                 <div class="form-container">
                     <!-- Step 1: Personal Info -->
                     <div class="wizard-pane active" data-pane="1">
-                        <h2>Personal Information</h2>
-                        <p class="subtitle">Enter your contact details to help HR reach you.</p>
+                        <h2 data-i18n="personal_info">Personal Information</h2>
+                        <p class="subtitle" data-i18n="personal_sub">Enter your contact details to help HR reach you.</p>
                         <form id="formPersonal" class="cv-form">
                             <div class="grid-2">
                                 <div class="form-group">
-                                    <label for="fullName">Full Name</label>
-                                    <input type="text" id="fullName" name="fullName" placeholder="John Doe" required>
+                                    <label for="fullName" data-i18n="label_name">Full Name</label>
+                                    <input type="text" id="fullName" name="fullName" placeholder="John Doe" required data-i18n-placeholder="ph_name">
                                 </div>
                                 <div class="form-group">
-                                    <label for="jobTitle">Desired Job Title</label>
-                                    <input type="text" id="jobTitle" name="jobTitle" placeholder="Senior Product Designer">
+                                    <label for="jobTitle" data-i18n="label_title">Desired Job Title</label>
+                                    <input type="text" id="jobTitle" name="jobTitle" placeholder="Senior Product Designer" data-i18n-placeholder="ph_title">
                                 </div>
                             </div>
                             <div class="grid-2">
@@ -104,19 +104,19 @@
                     <div class="wizard-pane" data-pane="2">
                         <div class="pane-header">
                             <div>
-                                <h2>Professional Summary</h2>
-                                <p class="subtitle">A short, impactful overview of your career.</p>
+                                <h2 data-i18n="summary">Professional Summary</h2>
+                                <p class="subtitle" data-i18n="summary_sub">A short, impactful overview of your career.</p>
                             </div>
                             <button class="btn-ai" id="aiGenerateSummary">
                                 <i data-lucide="sparkles"></i>
-                                AI Rewrite
+                                <span data-i18n="ai_rewrite">AI Rewrite</span>
                             </button>
                         </div>
                         <div class="form-group">
-                            <textarea id="summary" name="summary" rows="6" placeholder="Describe your key achievements and skills..."></textarea>
+                            <textarea id="summary" name="summary" rows="6" placeholder="Describe your key achievements and skills..." data-i18n-placeholder="ph_summary"></textarea>
                             <div id="aiSummaryStatus" class="ai-typing-status hidden">
                                 <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                                AI is crafting your story...
+                                <span data-i18n="ai_status">AI is crafting your story...</span>
                             </div>
                         </div>
                     </div>
@@ -125,12 +125,12 @@
                     <div class="wizard-pane" data-pane="3">
                         <div class="pane-header">
                             <div>
-                                <h2>Work Experience</h2>
-                                <p class="subtitle">List your professional journey starting from the most recent.</p>
+                                <h2 data-i18n="experience">Work Experience</h2>
+                                <p class="subtitle" data-i18n="experience_sub">List your professional journey starting from the most recent.</p>
                             </div>
                             <button class="btn-outline" id="addExperience">
                                 <i data-lucide="plus"></i>
-                                Add Work
+                                <span data-i18n="add_work">Add Work</span>
                             </button>
                         </div>
                         <div id="experienceList" class="dynamic-list">
@@ -142,16 +142,16 @@
                     <div class="wizard-pane" data-pane="4">
                         <div class="pane-header">
                             <div>
-                                <h2>Education</h2>
-                                <p class="subtitle">Your academic background and certifications.</p>
+                                <h2 data-i18n="st_education">Education</h2>
+                                <p class="subtitle" data-i18n="experience_sub">List your academic background.</p>
                             </div>
                             <button class="btn-outline" id="addEducation">
                                 <i data-lucide="plus"></i>
-                                Add Education
+                                <span data-i18n="add_edu">Add Education</span>
                             </button>
                         </div>
                         <div id="educationList" class="dynamic-list">
-                            <!-- Education items will be injected here -->
+                            <!-- Education items injected here -->
                         </div>
                     </div>
 
@@ -159,49 +159,38 @@
                     <div class="wizard-pane" data-pane="5">
                         <div class="pane-header">
                             <div>
-                                <h2>Skills</h2>
-                                <p class="subtitle">Highlight your technical and soft skills.</p>
+                                <h2 data-i18n="st_skills">Skills</h2>
+                                <p class="subtitle" data-i18n="personal_sub">Highlight your technical and soft skills.</p>
                             </div>
                             <button class="btn-ai" id="aiSuggestSkills">
-                                <i data-lucide="lightbulb"></i>
-                                Suggest Skills
+                                <i data-lucide="sparkles"></i>
+                                <span data-i18n="ai_rewrite">AI Suggest</span>
                             </button>
                         </div>
                         <div class="form-group">
-                            <label>Hard Skills (comma separated)</label>
-                            <input type="text" id="hardSkills" placeholder="React, Python, Project Management...">
+                            <label for="hardSkills" data-i18n="label_hard_skills">Hard Skills (comma separated)</label>
+                            <input type="text" id="hardSkills" name="hardSkills" placeholder="React, Python, Project Management..." data-i18n-placeholder="ph_hard_skills">
                         </div>
                         <div class="form-group">
-                            <label>Soft Skills (comma separated)</label>
-                            <input type="text" id="softSkills" placeholder="Communication, Leadership, Problem Solving...">
+                            <label for="softSkills" data-i18n="label_soft_skills">Soft Skills (comma separated)</label>
+                            <input type="text" id="softSkills" name="softSkills" placeholder="Communication, Leadership, Problem Solving..." data-i18n-placeholder="ph_soft_skills">
                         </div>
-                        <div class="job-matcher-box">
-                            <label>Optimize for Job Description (Paste JD here)</label>
-                            <textarea id="jobJD" rows="4" placeholder="Paste the job requirements here to find missing keywords..."></textarea>
-                            <button class="btn btn-secondary w-full" id="btnMatchKeywords" style="width: 100%; margin-top: 12px; justify-content: center;">
-                                <i data-lucide="search"></i>
-                                Match Keywords
-                            </button>
-                            <div id="keywordSuggestions" class="keyword-tags hidden">
-                                <!-- Suggested keywords will appear here -->
-                            </div>
-                        </div>
-                    </section>
+                    </div>
 
                     <!-- Step 6: Projects -->
                     <div class="wizard-pane" data-pane="6">
                         <div class="pane-header">
                             <div>
-                                <h2>Projects / Portfolio</h2>
-                                <p class="subtitle">Showcase your best work and personal projects.</p>
+                                <h2 data-i18n="st_projects">Projects</h2>
+                                <p class="subtitle" data-i18n="experience_sub">Showcase your best work and personal projects.</p>
                             </div>
                             <button class="btn-outline" id="addProject">
                                 <i data-lucide="plus"></i>
-                                Add Project
+                                <span data-i18n="add_project">Add Project</span>
                             </button>
                         </div>
                         <div id="projectsList" class="dynamic-list">
-                            <!-- Project items will be injected here -->
+                            <!-- Project items injected here -->
                         </div>
                     </div>
                 </div>
@@ -218,56 +207,90 @@
                 </div>
             </section>
 
-            <!-- Right Sidebar: Preview & Stats -->
-            <section class="preview-section">
-                <!-- Dashboard / Stats -->
-                <div class="dashboard-panel">
-                    <div class="stat-card cv-score">
-                        <div class="score-circle">
-                            <svg viewBox="0 0 36 36" class="circular-chart blue">
-                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                                <path class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" id="scorePath" />
-                                <text x="18" y="20.35" class="percentage" id="scoreText">0</text>
-                            </svg>
-                        </div>
-                        <div class="stat-info">
-                            <h3>ATS Strength</h3>
-                            <p id="scoreMessage">Let's get started!</p>
-                        </div>
+            <!-- Preview & Optimization Section -->
+            <section class="main-body">
+                <div class="preview-section">
+                    <div class="preview-controls">
+                        <label>Preview Zoom</label>
+                        <input type="range" id="zoomSlider" min="50" max="100" value="80">
                     </div>
-                    <div class="tips-container" id="tipsList">
-                        <!-- Tips will be injected here -->
+                    <div class="preview-wrapper">
+                        <div id="cvPreview" class="cv-paper">
+                            <!-- CV content injected here -->
+                        </div>
                     </div>
                 </div>
 
-                <!-- CV Paper Preview -->
-                <div class="preview-controls">
-                    <label>Preview Zoom</label>
-                    <input type="range" id="zoomSlider" min="50" max="100" value="80">
-                </div>
-                <div class="preview-wrapper">
-                    <div id="cvPreview" class="cv-paper">
-                        <div class="empty-state">
-                            <i data-lucide="file-edit"></i>
-                            <p>Start filling your details to see the magic happen!</p>
+                <aside class="optimization-sidebar">
+                    <div class="dashboard-panel">
+                        <div class="stat-card">
+                            <div class="score-circle">
+                                <svg viewBox="0 0 36 36">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path id="scorePath" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                </svg>
+                                <div class="score-value">
+                                    <span id="scoreText">0</span>
+                                    <small>Score</small>
+                                </div>
+                            </div>
+                            <div class="score-info">
+                                <h3 id="scoreMessage">Building your CV...</h3>
+                                <p>ATS Strength Index</p>
+                            </div>
+                        </div>
+
+                        <div class="tips-container">
+                            <h3 data-i18n="opt_tips">Optimization Tips</h3>
+                            <div id="tipsList">
+                                <div class="tip-item" data-i18n="tip_start">Start by filling your personal info.</div>
+                            </div>
+                        </div>
+
+                        <div class="premium-card">
+                            <div class="card-header">
+                                <i data-lucide="layout"></i>
+                                <h3 data-i18n="temp_switcher">Template Switcher</h3>
+                            </div>
+                            <div class="template-grid">
+                                <div class="template-item active">
+                                    <div class="template-thumb doc"></div>
+                                    <span>Modern Slate</span>
+                                </div>
+                                <div class="template-item">
+                                    <div class="template-thumb minimal"></div>
+                                    <span>Minimalist</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="job-matcher-card">
+                            <div class="card-header">
+                                <i data-lucide="target"></i>
+                                <h3 data-i18n="job_matcher">Job Matcher Pro</h3>
+                            </div>
+                            <p data-i18n="job_matcher_sub">ATS Match score depends on JD keywords.</p>
+                            <textarea id="jobJD" rows="5" placeholder="Paste Job Description here to analyze..." data-i18n-placeholder="ph_jd"></textarea>
+                            <button id="btnMatchKeywords" class="btn-primary w-full" data-i18n="extract_keywords">Extract Keywords</button>
+                            <div id="keywordSuggestions" class="keyword-tags hidden"></div>
                         </div>
                     </div>
-                </div>
+                </aside>
             </section>
         </main>
         <!-- Mobile Navigation -->
         <nav class="mobile-nav">
             <button class="mobile-nav-btn active" id="navEdit">
                 <i data-lucide="edit-3"></i>
-                <span>Edit</span>
+                <span data-i18n="nav_edit">Edit</span>
             </button>
             <button class="mobile-nav-btn" id="navPreview">
                 <i data-lucide="eye"></i>
-                <span>Preview</span>
+                <span data-i18n="nav_preview">Preview</span>
             </button>
             <button class="mobile-nav-btn" id="navExport">
                 <i data-lucide="download"></i>
-                <span>PDF</span>
+                <span data-i18n="nav_export">PDF</span>
             </button>
         </nav>
     </div>

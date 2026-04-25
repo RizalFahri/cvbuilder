@@ -1,5 +1,166 @@
+// Translations
+const translations = {
+    en: {
+        autosaved: "Autosaved",
+        export: "Export PDF",
+        st_personal: "Personal Info",
+        st_summary: "Summary",
+        st_experience: "Experience",
+        st_education: "Education",
+        st_skills: "Skills",
+        st_projects: "Projects",
+        personal_info: "Personal Information",
+        personal_sub: "Enter your contact details to help HR reach you.",
+        label_name: "Full Name",
+        ph_name: "John Doe",
+        label_title: "Desired Job Title",
+        ph_title: "Senior Product Designer",
+        summary: "Professional Summary",
+        summary_sub: "A short, impactful overview of your career.",
+        ai_rewrite: "AI Rewrite",
+        ph_summary: "Describe your key achievements and skills...",
+        ai_status: "AI is crafting your story...",
+        experience: "Work Experience",
+        experience_sub: "List your professional journey starting from the most recent.",
+        add_work: "Add Work",
+        back: "Back",
+        next: "Next Step",
+        finish: "Finish",
+        score_building: "Building your CV...",
+        ats_strength: "ATS Strength Index",
+        opt_tips: "Optimization Tips",
+        tip_start: "Start by filling your personal info.",
+        temp_switcher: "Template Switcher",
+        job_matcher: "Job Matcher Pro",
+        job_matcher_sub: "ATS Match score depends on JD keywords.",
+        ph_jd: "Paste Job Description here to analyze...",
+        extract_keywords: "Extract Keywords",
+        score: "Score",
+        label_email: "Email Address",
+        ph_email: "john@example.com",
+        label_phone: "Phone Number",
+        ph_phone: "+62 812...",
+        label_linkedin: "LinkedIn URL",
+        ph_linkedin: "linkedin.com/in/johndoe",
+        label_location: "Location",
+        ph_location: "Jakarta, Indonesia",
+        label_hard_skills: "Hard Skills (comma separated)",
+        ph_hard_skills: "React, Python, Project Management...",
+        label_soft_skills: "Soft Skills (comma separated)",
+        ph_soft_skills: "Communication, Leadership, Problem Solving...",
+        company: "Company",
+        ph_company: "Tech Corp",
+        role: "Role",
+        ph_role: "Backend Developer",
+        duration: "Duration",
+        ph_duration: "Jan 2020 - Present",
+        school: "School",
+        ph_school: "Stanford University",
+        degree: "Degree",
+        ph_degree: "B.S. in Computer Science",
+        year: "Year",
+        ph_year: "2016 - 2020",
+        project_name: "Project Name",
+        ph_project: "AI Portfolio",
+        link: "Link",
+        ph_link: "github.com/me/ai",
+        desc: "Description",
+        ph_desc: "Optimized database queries...",
+        hard_skills_title: "Hard Skills",
+        soft_skills_title: "Soft Skills",
+        add_edu: "Add Education",
+        add_project: "Add Project",
+        nav_edit: "Edit",
+        nav_preview: "Preview",
+        nav_export: "Export",
+        score_weak: "Weak CV Strength",
+        score_good: "Good Progress",
+        score_strong: "Strong CV!",
+        score_perfect: "ATS Perfect Match!",
+        alert_ai_role: "Please enter a job title first so AI knows your role.",
+        alert_ai_skills: "Suggested skills for {role} have been added!",
+        alert_share_copy: "Portfolio link copied to clipboard! Anyone with this link can view your progress.",
+        alert_share_fail: "Could not generate share link.",
+        confirm_load: "Found shared CV data. Do you want to load it? This will overwrite your current progress.",
+        found_keywords: "Found Keywords:",
+        no_keywords: "No matching keywords found. Try a more detailed JD.",
+    },
+    id: {
+        autosaved: "Tersimpan Otomatis",
+        export: "Ekspor PDF",
+        st_personal: "Info Pribadi",
+        st_summary: "Ringkasan",
+        st_experience: "Pengalaman",
+        st_education: "Pendidikan",
+        st_skills: "Keahlian",
+        st_projects: "Proyek",
+        personal_info: "Informasi Pribadi",
+        personal_sub: "Masukkan detail kontak Anda untuk membantu HR menghubungi Anda.",
+        label_name: "Nama Lengkap",
+        ph_name: "Budi Santoso",
+        label_title: "Jabatan yang Diinginkan",
+        ph_title: "Senior Product Designer",
+        summary: "Ringkasan Profesional",
+        summary_sub: "Gambaran singkat dan berdampak tentang karier Anda.",
+        ai_rewrite: "AI Tulis Ulang",
+        ph_summary: "Jelaskan pencapaian dan keahlian utama Anda...",
+        ai_status: "AI sedang menyusun cerita Anda...",
+        experience: "Pengalaman Kerja",
+        experience_sub: "Daftar perjalanan profesional Anda mulai dari yang terbaru.",
+        add_work: "Tambah Pekerjaan",
+        back: "Kembali",
+        next: "Lanjut",
+        finish: "Selesai",
+        score_building: "Menyusun CV Anda...",
+        ats_strength: "Indeks Kekuatan ATS",
+        opt_tips: "Tips Optimasi",
+        tip_start: "Mulai dengan mengisi info pribadi Anda.",
+        temp_switcher: "Ganti Template",
+        job_matcher: "Job Matcher Pro",
+        job_matcher_sub: "Skor kecocokan ATS bergantung pada kata kunci Deskripsi Pekerjaan.",
+        ph_jd: "Tempel Deskripsi Pekerjaan di sini untuk dianalisis...",
+        extract_keywords: "Ekstrak Kata Kunci",
+        score: "Skor",
+        label_email: "Alamat Email",
+        ph_email: "budi@contoh.com",
+        label_phone: "Nomor Telepon",
+        ph_phone: "+62 812...",
+        label_linkedin: "URL LinkedIn",
+        ph_linkedin: "linkedin.com/in/budisantoso",
+        label_location: "Lokasi",
+        ph_location: "Jakarta, Indonesia",
+        label_hard_skills: "Keahlian Teknis (pisahkan dengan koma)",
+        ph_hard_skills: "React, Python, Manajemen Proyek...",
+        label_soft_skills: "Keahlian Interpersonal (pisahkan dengan koma)",
+        ph_soft_skills: "Komunikasi, Kepemimpinan, Problem Solving...",
+        company: "Perusahaan",
+        ph_company: "PT. Teknologi Maju",
+        role: "Peran",
+        ph_role: "Backend Developer",
+        duration: "Durasi",
+        ph_duration: "Jan 2020 - Sekarang",
+        school: "Sekolah/Universitas",
+        ph_school: "Universitas Indonesia",
+        degree: "Gelar/Jurusan",
+        ph_degree: "Sarjana Komputer",
+        year: "Tahun",
+        ph_year: "2016 - 2020",
+        project_name: "Nama Proyek",
+        ph_project: "Portofolio AI",
+        link: "Tautan",
+        ph_link: "github.com/saya/ai",
+        desc: "Deskripsi",
+        ph_desc: "Mengoptimalkan kueri basis data...",
+        hard_skills_title: "Keahlian Teknis",
+        soft_skills_title: "Keahlian Interpersonal",
+        add_edu: "Tambah Pendidikan",
+        add_project: "Tambah Proyek",
+    }
+};
+
 // State Management
 const initialState = {
+    language: 'en',
     personal: {
         fullName: '',
         jobTitle: '',
@@ -19,6 +180,7 @@ const initialState = {
 };
 
 let state = JSON.parse(localStorage.getItem('procv_data')) || initialState;
+if (!state.language) state.language = 'en';
 
 const saveState = () => {
     localStorage.setItem('procv_data', JSON.stringify(state));
@@ -54,12 +216,82 @@ const init = () => {
     setupShare();
     setupZoom();
     setupMobileNav();
+    setupLanguage();
 
     // Initial render
     handleSharedData();
     loadFromState();
     updatePreview();
     updateScore();
+    updateLanguageText();
+};
+
+const setupLanguage = () => {
+    const langBtns = document.querySelectorAll('.lang-btn');
+    langBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const lang = btn.dataset.lang;
+            state.language = lang;
+            
+            langBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            updateLanguageText();
+            saveState();
+        });
+
+        // Set initial active button
+        if (btn.dataset.lang === state.language) {
+            langBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    });
+};
+
+const updateLanguageText = () => {
+    const lang = state.language || 'en';
+    const dict = translations[lang];
+
+    // Simple text content update
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) {
+            el.textContent = dict[key];
+        }
+    });
+
+    // Placeholder update
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (dict[key]) {
+            el.placeholder = dict[key];
+        }
+    });
+
+    // Title update for wizard steps
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.dataset.i18nTitle;
+        if (dict[key]) {
+            el.title = dict[key];
+        }
+    });
+
+    // Update Next/Finish Button specifically because it has icons
+    const btnNext = document.getElementById('btnNext');
+    if (btnNext) {
+        if (currentStep === totalSteps) {
+            btnNext.innerHTML = `${dict.finish} <i data-lucide="check"></i>`;
+        } else {
+            btnNext.innerHTML = `${dict.next} <i data-lucide="chevron-right"></i>`;
+        }
+        lucide.createIcons();
+    }
+    
+    const btnPrev = document.getElementById('btnPrev');
+    if (btnPrev) {
+        btnPrev.innerHTML = `<i data-lucide="chevron-left"></i> ${dict.back}`;
+        lucide.createIcons();
+    }
 };
 
 const setupWizard = () => {
@@ -84,13 +316,7 @@ const setupWizard = () => {
         progressBar.style.width = `${(currentStep / totalSteps) * 100}%`;
 
         btnPrev.disabled = currentStep === 1;
-        if (currentStep === totalSteps) {
-            btnNext.innerHTML = 'Finish <i data-lucide="check"></i>';
-            lucide.createIcons();
-        } else {
-            btnNext.innerHTML = 'Next Step <i data-lucide="chevron-right"></i>';
-            lucide.createIcons();
-        }
+        updateLanguageText(); // This handles Next/Finish text with icons
     };
 
     btnNext.addEventListener('click', () => {
@@ -216,34 +442,37 @@ const renderList = (type, data) => {
         div.className = 'dynamic-item';
         div.dataset.id = item.id;
 
+        const lang = state.language || 'en';
+        const dict = translations[lang];
+
         let fieldsHTML = '';
         if (type === 'experience') {
             fieldsHTML = `
                 <div class="grid-2">
-                    <div class="form-group"><label>Company</label><input type="text" class="item-input" data-key="company" value="${item.company}" placeholder="Tech Corp"></div>
-                    <div class="form-group"><label>Role</label><input type="text" class="item-input" data-key="role" value="${item.role}" placeholder="Backend Developer"></div>
+                    <div class="form-group"><label>${dict.company}</label><input type="text" class="item-input" data-key="company" value="${item.company}" placeholder="${dict.ph_company}"></div>
+                    <div class="form-group"><label>${dict.role}</label><input type="text" class="item-input" data-key="role" value="${item.role}" placeholder="${dict.ph_role}"></div>
                 </div>
-                <div class="form-group"><label>Duration</label><input type="text" class="item-input" data-key="duration" value="${item.duration}" placeholder="Jan 2020 - Present"></div>
+                <div class="form-group"><label>${dict.duration}</label><input type="text" class="item-input" data-key="duration" value="${item.duration}" placeholder="${dict.ph_duration}"></div>
                 <div class="form-group">
-                    <label>Job Description</label>
-                    <textarea class="item-input" data-key="description" rows="3" placeholder="Optimized database queries...">${item.description}</textarea>
+                    <label>${dict.desc}</label>
+                    <textarea class="item-input" data-key="description" rows="3" placeholder="${dict.ph_desc}">${item.description}</textarea>
                 </div>
             `;
         } else if (type === 'education') {
             fieldsHTML = `
                 <div class="grid-2">
-                    <div class="form-group"><label>School</label><input type="text" class="item-input" data-key="school" value="${item.school}" placeholder="Stanford University"></div>
-                    <div class="form-group"><label>Degree</label><input type="text" class="item-input" data-key="degree" value="${item.degree}" placeholder="B.S. in Computer Science"></div>
+                    <div class="form-group"><label>${dict.school}</label><input type="text" class="item-input" data-key="school" value="${item.school}" placeholder="${dict.ph_school}"></div>
+                    <div class="form-group"><label>${dict.degree}</label><input type="text" class="item-input" data-key="degree" value="${item.degree}" placeholder="${dict.ph_degree}"></div>
                 </div>
-                <div class="form-group"><label>Year</label><input type="text" class="item-input" data-key="year" value="${item.year}" placeholder="2016 - 2020"></div>
+                <div class="form-group"><label>${dict.year}</label><input type="text" class="item-input" data-key="year" value="${item.year}" placeholder="${dict.ph_year}"></div>
             `;
         } else if (type === 'projects') {
             fieldsHTML = `
                 <div class="grid-2">
-                    <div class="form-group"><label>Project Name</label><input type="text" class="item-input" data-key="name" value="${item.name}" placeholder="AI Portfolio"></div>
-                    <div class="form-group"><label>Link</label><input type="text" class="item-input" data-key="link" value="${item.link}" placeholder="github.com/me/ai"></div>
+                    <div class="form-group"><label>${dict.project_name}</label><input type="text" class="item-input" data-key="name" value="${item.name}" placeholder="${dict.ph_project}"></div>
+                    <div class="form-group"><label>${dict.link}</label><input type="text" class="item-input" data-key="link" value="${item.link}" placeholder="${dict.ph_link}"></div>
                 </div>
-                <div class="form-group"><label>Description</label><textarea class="item-input" data-key="description" rows="2" placeholder="Fullstack app with React and Node...">${item.description}</textarea></div>
+                <div class="form-group"><label>${dict.desc}</label><textarea class="item-input" data-key="description" rows="2" placeholder="${dict.ph_desc}">${item.description}</textarea></div>
             `;
         }
 
@@ -278,40 +507,42 @@ const renderList = (type, data) => {
 const updatePreview = () => {
     const preview = document.getElementById('cvPreview');
     const hasData = state.personal.fullName || state.experience.length > 0;
+    const lang = state.language || 'en';
+    const dict = translations[lang];
 
     if (!hasData) {
         preview.innerHTML = `
-            <div class="empty-state">
+            <div class="empty-preview">
                 <i data-lucide="file-edit"></i>
-                <p>Start filling your details to see the magic happen!</p>
+                <p>${lang === 'id' ? 'Mulai mengisi detail Anda untuk melihat keajaiban terjadi!' : 'Start filling your details to see the magic happen!'}</p>
             </div>
         `;
         lucide.createIcons();
         return;
     }
 
-    let experienceHTML = state.experience.map(exp => `
+    const experienceHTML = state.experience.map(exp => `
         <div class="cv-item">
             <div class="cv-header">
-                <strong>${exp.role || 'Role'}</strong>
+                <strong>${exp.role || dict.role}</strong>
                 <span>${exp.duration || ''}</span>
             </div>
-            <div class="cv-sub">${exp.company || 'Company'}</div>
+            <div class="cv-sub">${exp.company || dict.company}</div>
             <p class="cv-desc">${exp.description ? exp.description.replace(/\n/g, '<br>') : ''}</p>
         </div>
     `).join('');
 
-    let educationHTML = state.education.map(edu => `
+    const educationHTML = state.education.map(edu => `
         <div class="cv-item">
             <div class="cv-header">
-                <strong>${edu.degree || 'Degree'}</strong>
+                <strong>${edu.degree || dict.degree}</strong>
                 <span>${edu.year || ''}</span>
             </div>
-            <div class="cv-sub">${edu.school || 'School'}</div>
+            <div class="cv-sub">${edu.school || dict.school}</div>
         </div>
     `).join('');
 
-    let projectsHTML = state.projects.map(proj => `
+    const projectsHTML = state.projects.map(proj => `
         <div class="cv-item">
             <div class="cv-header">
                 <strong>${proj.name || 'Project'}</strong>
@@ -321,26 +552,160 @@ const updatePreview = () => {
         </div>
     `).join('');
 
+    const cvStyles = `
+        <style>
+            .cv-paper { 
+                font-family: 'Inter', sans-serif; 
+                color: #1e293b; 
+                line-height: 1.5; 
+                font-size: 11px; 
+                padding: 24mm 20mm !important;
+            }
+            .cv-top { 
+                border-bottom: 2px solid #0f172a; 
+                padding-bottom: 24px; 
+                margin-bottom: 28px; 
+            }
+            .cv-top h1 { 
+                font-family: 'Outfit', sans-serif; 
+                font-size: 32px; 
+                font-weight: 800; 
+                margin: 0 0 8px 0; 
+                color: #0f172a; 
+                line-height: 1; 
+                letter-spacing: -0.04em; 
+                text-transform: uppercase;
+            }
+            .cv-contact { 
+                display: flex; 
+                flex-wrap: wrap; 
+                gap: 12px; 
+                font-size: 10px; 
+                color: #475569; 
+                font-weight: 600; 
+            }
+            .cv-contact span { 
+                display: flex; 
+                align-items: center; 
+                gap: 6px; 
+            }
+            .cv-contact i {
+                width: 12px;
+                height: 12px;
+            }
+            .cv-contact span:not(:last-child)::after { 
+                content: "|"; 
+                color: #cbd5e1; 
+                margin-left: 8px; 
+            }
+            .cv-title { 
+                font-size: 15px; 
+                font-weight: 700; 
+                color: #4f46e5; 
+                margin-top: 4px; 
+                text-transform: uppercase; 
+                letter-spacing: 0.1em; 
+            }
+            .cv-section { 
+                margin-bottom: 28px; 
+            }
+            .cv-section-title { 
+                font-family: 'Outfit', sans-serif; 
+                font-size: 13px; 
+                font-weight: 800; 
+                color: #0f172a; 
+                text-transform: uppercase; 
+                border-bottom: 1.5px solid #e2e8f0; 
+                padding-bottom: 6px; 
+                margin-bottom: 16px; 
+                letter-spacing: 0.08em; 
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .cv-item { 
+                margin-bottom: 18px; 
+            }
+            .cv-header { 
+                display: flex; 
+                justify-content: space-between; 
+                align-items: baseline; 
+                margin-bottom: 3px; 
+            }
+            .cv-header strong { 
+                font-size: 13px; 
+                color: #0f172a; 
+                font-weight: 700; 
+            }
+            .cv-header span { 
+                font-size: 10px; 
+                color: #64748b; 
+                font-weight: 600; 
+                font-variant-numeric: tabular-nums;
+            }
+            .cv-sub { 
+                font-size: 12px; 
+                font-weight: 600; 
+                color: #4f46e5; 
+                margin-bottom: 6px; 
+            }
+            .cv-desc { 
+                font-size: 11px; 
+                color: #334155; 
+                line-height: 1.6; 
+                text-align: justify;
+            }
+            .skill-group { 
+                margin-bottom: 12px; 
+                font-size: 11px; 
+            }
+            .skill-group strong { 
+                display: block;
+                font-size: 9px; 
+                color: #64748b; 
+                text-transform: uppercase; 
+                letter-spacing: 0.1em; 
+                margin-bottom: 4px;
+            }
+            .skill-group p { 
+                margin: 0; 
+                color: #0f172a; 
+                font-weight: 500; 
+                line-height: 1.4;
+            }
+            .cv-grid { 
+                display: grid; 
+                grid-template-columns: 1fr 1fr; 
+                gap: 32px; 
+            }
+            @media print {
+                .cv-paper { box-shadow: none; padding: 20mm; width: 210mm; min-height: 297mm; border-radius: 0; }
+                .cv-paper::before { display: none; }
+            }
+        </style>
+    `;
+
     preview.innerHTML = `
+        ${cvStyles}
         <header class="cv-top">
-            <h1>${state.personal.fullName || 'YOUR NAME'}</h1>
+            <h1>${state.personal.fullName || 'Your Name'}</h1>
             <div class="cv-contact">
-                ${state.personal.location ? `<span>${state.personal.location}</span>` : ''}
-                ${state.personal.phone ? `<span>${state.personal.phone}</span>` : ''}
-                ${state.personal.email ? `<span>${state.personal.email}</span>` : ''}
-                ${state.personal.linkedin ? `<span>${state.personal.linkedin}</span>` : ''}
+                ${state.personal.email ? `<span><i data-lucide="mail"></i> ${state.personal.email}</span>` : ''}
+                ${state.personal.phone ? `<span><i data-lucide="phone"></i> ${state.personal.phone}</span>` : ''}
+                ${state.personal.location ? `<span><i data-lucide="map-pin"></i> ${state.personal.location}</span>` : ''}
+                ${state.personal.linkedin ? `<span><i data-lucide="linkedin"></i> ${state.personal.linkedin.replace('https://', '')}</span>` : ''}
             </div>
             <div class="cv-title">${state.personal.jobTitle || ''}</div>
         </header>
 
         <section class="cv-section">
-            <h2 class="cv-section-title">Professional Summary</h2>
-            <p>${state.summary || 'Write a brief overview of your career and goals.'}</p>
+            <h2 class="cv-section-title">${dict.summary}</h2>
+            <p>${state.summary || (lang === 'id' ? 'Tulis gambaran singkat tentang karier dan tujuan Anda.' : 'Write a brief overview of your career and goals.')}</p>
         </section>
 
         ${state.experience.length > 0 ? `
         <section class="cv-section">
-            <h2 class="cv-section-title">Work Experience</h2>
+            <h2 class="cv-section-title">${dict.experience}</h2>
             ${experienceHTML}
         </section>` : ''}
 
@@ -348,13 +713,13 @@ const updatePreview = () => {
             <div class="cv-col">
                 ${state.skills.hard.length > 0 || state.skills.soft.length > 0 ? `
                 <section class="cv-section">
-                    <h2 class="cv-section-title">Skills</h2>
+                    <h2 class="cv-section-title">${dict.st_skills}</h2>
+                        <div class="skill-group">
+                            <strong>${dict.hard_skills_title}:</strong>
+                            <p>${state.skills.hard.join(', ')}</p>
+                        </div>
                     <div class="skill-group">
-                        <strong>Hard Skills:</strong>
-                        <p>${state.skills.hard.join(', ')}</p>
-                    </div>
-                    <div class="skill-group">
-                        <strong>Soft Skills:</strong>
+                        <strong>${dict.soft_skills_title}:</strong>
                         <p>${state.skills.soft.join(', ')}</p>
                     </div>
                 </section>` : ''}
@@ -362,7 +727,7 @@ const updatePreview = () => {
             <div class="cv-col">
                 ${state.education.length > 0 ? `
                 <section class="cv-section">
-                    <h2 class="cv-section-title">Education</h2>
+                    <h2 class="cv-section-title">${dict.st_education}</h2>
                     ${educationHTML}
                 </section>` : ''}
             </div>
@@ -370,38 +735,11 @@ const updatePreview = () => {
 
         ${state.projects.length > 0 ? `
         <section class="cv-section">
-            <h2 class="cv-section-title">Projects</h2>
+            <h2 class="cv-section-title">${dict.st_projects}</h2>
             ${projectsHTML}
         </section>` : ''}
     `;
-
-    // Inject CV Styles directly into preview for better PDF export
-    const cvStyles = `
-        <style>
-            .cv-paper { font-family: 'Inter', sans-serif; color: #1e293b; line-height: 1.6; }
-            .cv-top { text-align: left; border-bottom: 3px solid #0f172a; padding-bottom: 24px; margin-bottom: 32px; display: flex; flex-direction: column; gap: 8px; }
-            .cv-top h1 { font-family: 'Outfit', sans-serif; font-size: 36px; font-weight: 800; margin: 0; color: #0f172a; line-height: 1.1; letter-spacing: -0.02em; }
-            .cv-contact { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #475569; font-weight: 500; }
-            .cv-contact span { display: flex; align-items: center; gap: 4px; }
-            .cv-contact span:not(:last-child)::after { content: "|"; color: #cbd5e1; margin-left: 12px; }
-            .cv-title { font-size: 18px; font-weight: 600; color: #4f46e5; margin: 0; }
-            .cv-section { margin-bottom: 28px; }
-            .cv-section-title { font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 800; color: #0f172a; text-transform: uppercase; border-bottom: 2px solid #f1f5f9; padding-bottom: 6px; margin-bottom: 16px; letter-spacing: 0.1em; }
-            .cv-item { margin-bottom: 20px; }
-            .cv-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
-            .cv-header strong { font-size: 15px; color: #0f172a; font-weight: 700; }
-            .cv-header span { font-size: 12px; color: #64748b; font-weight: 600; text-transform: uppercase; }
-            .cv-sub { font-size: 14px; font-weight: 600; color: #4f46e5; margin-bottom: 6px; }
-            .cv-desc { font-size: 13.5px; color: #334155; }
-            .skill-group { margin-bottom: 12px; font-size: 13.5px; display: grid; grid-template-columns: 100px 1fr; gap: 12px; }
-            .skill-group strong { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
-            .skill-group p { margin: 0; color: #0f172a; font-weight: 500; }
-            @media print {
-                .cv-paper { box-shadow: none; padding: 0; }
-            }
-        </style>
-    `;
-    preview.insertAdjacentHTML('afterbegin', cvStyles);
+    lucide.createIcons();
 };
 
 const updateScore = () => {
@@ -448,23 +786,28 @@ const updateScore = () => {
     const scorePath = document.getElementById('scorePath');
     const scoreMessage = document.getElementById('scoreMessage');
 
+    const lang = state.language || 'en';
+    const dict = translations[lang];
+
     scoreText.textContent = score;
     scorePath.setAttribute('stroke-dasharray', `${score}, 100`);
     
-    if (score < 40) scoreMessage.textContent = "Weak CV Strength";
-    else if (score < 70) scoreMessage.textContent = "Good Progress";
-    else if (score < 90) scoreMessage.textContent = "Strong CV!";
-    else scoreMessage.textContent = "ATS Perfect Match!";
+    if (score < 40) scoreMessage.textContent = dict.score_weak;
+    else if (score < 70) scoreMessage.textContent = dict.score_good;
+    else if (score < 90) scoreMessage.textContent = dict.score_strong;
+    else scoreMessage.textContent = dict.score_perfect;
 
     // Render Tips
     const tipsContainer = document.getElementById('tipsList');
-    tipsContainer.innerHTML = '<h3>Optimization Tips</h3>';
-    tips.slice(0, 3).forEach(tip => {
-        const div = document.createElement('div');
-        div.className = 'tip-item';
-        div.innerHTML = `<i data-lucide="check-circle" style="width:14px; color:#64748b;"></i> ${tip}`;
-        tipsContainer.appendChild(div);
-    });
+    if (tipsContainer) {
+        tipsContainer.innerHTML = '';
+        tips.slice(0, 3).forEach(tip => {
+            const div = document.createElement('div');
+            div.className = 'tip-item';
+            div.innerHTML = `<i data-lucide="check-circle" style="width:14px; color:#64748b;"></i> <span>${tip}</span>`;
+            tipsContainer.appendChild(div);
+        });
+    }
     lucide.createIcons();
 };
 
@@ -472,10 +815,12 @@ const setupAI = () => {
     const aiSummaryBtn = document.getElementById('aiGenerateSummary');
     const aiSkillsBtn = document.getElementById('aiSuggestSkills');
     const status = document.getElementById('aiSummaryStatus');
+    const lang = state.language || 'en';
+    const dict = translations[lang];
 
     aiSummaryBtn.addEventListener('click', () => {
         if (!state.personal.jobTitle) {
-            alert("Please enter a job title first so AI knows your role.");
+            alert(dict.alert_ai_role);
             return;
         }
 
@@ -531,7 +876,7 @@ const setupAI = () => {
         state.skills.hard = suggested.slice(0, 5);
         state.skills.soft = suggested.slice(5);
         saveState();
-        alert(`Suggested skills for ${role} have been added!`);
+        alert(dict.alert_ai_skills.replace('{role}', role));
     });
 };
 
@@ -544,10 +889,13 @@ const setupJobMatcher = () => {
         const text = jobJD.value.toLowerCase();
         if (!text) return;
 
+        const lang = state.language || 'en';
+        const dict = translations[lang];
+
         const commonKeywords = ['react', 'javascript', 'typescript', 'python', 'java', 'aws', 'docker', 'kubernetes', 'rest api', 'sql', 'nosql', 'agile', 'scrum', 'leadership', 'communication', 'management'];
         const found = commonKeywords.filter(k => text.includes(k));
 
-        container.innerHTML = '<strong>Found Keywords:</strong><br>';
+        container.innerHTML = `<strong>${dict.found_keywords}</strong><br>`;
         container.classList.remove('hidden');
 
         found.forEach(k => {
@@ -566,7 +914,7 @@ const setupJobMatcher = () => {
         });
 
         if (found.length === 0) {
-            container.innerHTML = '<em>No matching keywords found. Try a more detailed JD.</em>';
+            container.innerHTML = `<em>${dict.no_keywords}</em>`;
         }
     });
 };
@@ -612,16 +960,22 @@ const setupDarkMode = () => {
 };
 
 const setupShare = () => {
-    document.getElementById('btnShare').addEventListener('click', () => {
+    const btn = document.getElementById('btnShare');
+    if (!btn) return;
+
+    btn.addEventListener('click', () => {
+        const lang = state.language || 'en';
+        const dict = translations[lang];
+
         try {
             const data = btoa(JSON.stringify(state));
             const url = window.location.origin + window.location.pathname + '#data=' + data;
             navigator.clipboard.writeText(url).then(() => {
-                alert("Portfolio link copied to clipboard! Anyone with this link can view your progress.");
+                alert(dict.alert_share_copy);
             });
         } catch (e) {
             console.error(e);
-            alert("Could not generate share link.");
+            alert(dict.alert_share_fail);
         }
     });
 };
@@ -663,11 +1017,14 @@ const setupMobileNav = () => {
 
 const handleSharedData = () => {
     const hash = window.location.hash;
+    const lang = state.language || 'en';
+    const dict = translations[lang];
+
     if (hash.startsWith('#data=')) {
         try {
             const encoded = hash.split('=')[1];
             const decoded = JSON.parse(atob(encoded));
-            if (confirm("Found shared CV data. Do you want to load it? This will overwrite your current progress.")) {
+            if (confirm(dict.confirm_load)) {
                 state = decoded;
                 saveState();
                 loadFromState();
