@@ -8,20 +8,20 @@ export default function TopBar({ handlePrint, template, setTemplate }) {
           <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
             <span className="text-white font-bold text-lg leading-none">A</span>
           </div>
-          <h1 className="font-bold text-xl text-gray-900 tracking-tight hidden sm:block">Artapage <span className="text-blue-600 font-medium">CV Maker</span></h1>
+          <h1 className="font-bold text-xl text-gray-900 tracking-tight hidden sm:block">artapage <span className="text-blue-600 font-medium">CV Maker</span></h1>
         </div>
-        
+
         <div className="flex items-center gap-4">
-          <select 
-            value={template} 
+          <select
+            value={template}
             onChange={(e) => setTemplate(e.target.value)}
             className="text-sm bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 transition-shadow transition-colors"
           >
             <option value="classic">Classic Template</option>
             <option value="modern">Modern Clean</option>
           </select>
-          
-          <button 
+
+          <button
             onClick={handlePrint}
             className="flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
           >
