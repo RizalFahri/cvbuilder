@@ -69,7 +69,7 @@ function App() {
   const cvRef = useRef(null);
   
   const handlePrint = useReactToPrint({
-    content: () => cvRef.current,
+    contentRef: cvRef,
     documentTitle: data.personalInfo.fullName ? `${data.personalInfo.fullName}_CV` : 'CV',
   });
 
