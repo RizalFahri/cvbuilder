@@ -31,9 +31,16 @@ function App() {
   const fitToScreen = () => {
     if (previewContainerRef.current) {
       const containerWidth = previewContainerRef.current.clientWidth;
-      // 210mm in pixels is roughly 794px at 96 DPI
-      const scale = (containerWidth - 40) / 794; 
-      setZoom(Math.min(Math.max(scale, 0.3), 1.5));
+      const windowHeight = window.innerHeight;
+      
+      // A4 at 96 DPI is approx 794px x 1123px
+      const scaleW = (containerWidth - 40) / 794; 
+      // Kurangi 160px untuk memberi ruang pada TopBar dan margin
+      const scaleH = (windowHeight - 160) / 1123; 
+      
+      // Gunakan rasio terkecil agar seluruh halaman benar-benar muat di layar
+      const scale = Math.min(scaleW, scaleH);
+      setZoom(Math.min(Math.max(scale, 0.2), 1.5));
     }
   };
 
@@ -74,21 +81,23 @@ function App() {
   });
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col font-sans selection:bg-blue-100 selection:text-blue-900">
+    <div className="min-h-screen bg-transparent flex flex-col selection:bg-blue-200 selection:text-blue-900 transition-colors duration-500">
       <TopBar handlePrint={handlePrint} template={template} setTemplate={setTemplate} />
       
-      <div className="flex-1 max-w-7xl w-full mx-auto p-4 flex flex-col lg:flex-row gap-6">
+      <div className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col lg:flex-row gap-8">
         {/* Left Side: Form */}
         <div className="w-full lg:w-1/2 flex flex-col gap-6">
           {isLoading ? (
             <div className="animate-pulse flex flex-col gap-6 h-full">
-              <div className="bg-gray-200/50 h-32 w-full rounded-2xl"></div>
-              <div className="bg-gray-200/50 flex-1 w-full rounded-2xl min-h-[500px]"></div>
+              <div className="bg-white/40 h-32 w-full rounded-3xl border border-white/50"></div>
+              <div className="bg-white/40 flex-1 w-full rounded-3xl min-h-[500px] border border-white/50"></div>
             </div>
           ) : (
             <>
-              <ScorePanel data={data} />
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+              <div className="transition-all hover:-translate-y-1 hover:shadow-lg rounded-3xl duration-300">
+                <ScorePanel data={data} />
+              </div>
+              <div className="bg-white/90 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/60 overflow-hidden transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
                 <CVForm data={data} updateData={updateData} updateSection={updateSection} />
               </div>
             </>
@@ -96,41 +105,42 @@ function App() {
         </div>
 
         {/* Right Side: Preview */}
-        <div className="w-full lg:w-1/2 flex flex-col gap-4 justify-start lg:h-[calc(100vh-100px)] lg:sticky top-20">
+        <div className="w-full lg:w-1/2 flex flex-col gap-5 justify-start lg:h-[calc(100vh-120px)] lg:sticky top-24">
           
           {/* Zoom Controls */}
-          <div className="flex items-center justify-center gap-2 bg-white p-2 rounded-xl border border-gray-200 shadow-sm mx-auto">
+          <div className="flex items-center justify-center gap-1.5 bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/60 shadow-lg shadow-slate-200/50 mx-auto transition-all duration-300 hover:shadow-xl hover:shadow-slate-200/60 hover:-translate-y-0.5">
             <button 
               onClick={() => setZoom(z => Math.max(z - 0.1, 0.3))}
-              className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors text-gray-600"
+              className="p-2 hover:bg-white hover:shadow-sm rounded-xl transition-all text-slate-500 hover:text-blue-600 active:scale-95"
               title="Zoom Out"
             >
               <ZoomOut size={18} />
             </button>
-            <span className="text-sm font-medium w-12 text-center text-gray-600">{Math.round(zoom * 100)}%</span>
+            <span className="text-sm font-semibold w-14 text-center text-slate-600 font-mono tracking-tight">{Math.round(zoom * 100)}%</span>
             <button 
               onClick={() => setZoom(z => Math.min(z + 0.1, 2.0))}
-              className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors text-gray-600"
+              className="p-2 hover:bg-white hover:shadow-sm rounded-xl transition-all text-slate-500 hover:text-blue-600 active:scale-95"
               title="Zoom In"
             >
               <ZoomIn size={18} />
             </button>
-            <div className="w-px h-4 bg-gray-300 mx-1"></div>
+            <div className="w-px h-5 bg-slate-200 mx-2"></div>
             <button 
               onClick={fitToScreen}
-              className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors text-gray-600"
+              className="p-2 hover:bg-white hover:shadow-sm rounded-xl transition-all text-slate-500 hover:text-blue-600 active:scale-95 flex items-center gap-2"
               title="Fit to Screen"
             >
               <Maximize size={18} />
+              <span className="text-xs font-medium pr-1">Fit</span>
             </button>
           </div>
 
           <div 
             ref={previewContainerRef}
-            className="w-full flex-1 overflow-auto no-scrollbar shadow-xl bg-gray-200 rounded-lg relative flex justify-center items-start border border-gray-200"
+            className="w-full flex-1 overflow-auto no-scrollbar shadow-[inset_0_2px_20px_rgba(0,0,0,0.03)] bg-slate-100/40 rounded-3xl relative flex justify-center items-start border border-slate-200/60"
           >
             {isLoading && (
-              <div className="absolute inset-0 z-10 bg-white p-[20mm]">
+              <div className="absolute inset-0 z-10 bg-transparent p-[20mm] flex items-center justify-center">
                 <div className="animate-pulse space-y-8">
                   <div className="h-12 bg-gray-200/50 rounded-lg w-1/2 mx-auto"></div>
                   <div className="h-4 bg-gray-200/50 rounded w-1/3 mx-auto mt-4"></div>
@@ -163,6 +173,18 @@ function App() {
           </div>
         </div>
       </div>
+
+      {/* Footer Keren */}
+      <footer className="w-full mt-10 py-8 border-t border-gray-200/80 bg-white/40 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col items-center justify-center gap-2">
+          <p className="text-gray-500 text-sm font-medium flex items-center gap-1.5">
+            Dikembangkan dengan <span className="text-red-500 animate-pulse">❤️</span> oleh 
+            <a href="https://artapage.biz.id" target="_blank" rel="noopener noreferrer" className="ml-1 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent font-bold hover:opacity-80 transition-all hover:scale-105">
+              artapage.biz.id
+            </a>
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

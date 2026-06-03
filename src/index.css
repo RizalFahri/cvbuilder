@@ -4,7 +4,13 @@
 
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900 font-sans;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    @apply bg-slate-50 text-slate-900;
+    /* Keren soft gradient background */
+    background-image: radial-gradient(at 0% 0%, hsla(210, 100%, 97%, 1) 0, transparent 50%), 
+                      radial-gradient(at 50% 0%, hsla(220, 100%, 99%, 1) 0, transparent 50%), 
+                      radial-gradient(at 100% 0%, hsla(250, 100%, 97%, 1) 0, transparent 50%);
+    background-attachment: fixed;
   }
 }
 
@@ -15,5 +21,13 @@
   .no-scrollbar {
     -ms-overflow-style: none;  /* IE and Edge */
     scrollbar-width: none;  /* Firefox */
+  }
+
+  @keyframes bounce-slight {
+    0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+    50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+  }
+  .animate-bounce-slight {
+    animation: bounce-slight 2s infinite;
   }
 }
